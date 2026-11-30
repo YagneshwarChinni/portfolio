@@ -24,7 +24,7 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: 74px; }
   --surface2: #2c2c2e;
   --ink: #f5f5f7;
   --mute: #a1a1a6;
-  --line: #38383a;
+  --line: #636366;
   --grid: rgba(41, 151, 255, 0.045);
   --accent: #2997ff;
   --on-accent: #ffffff;
@@ -312,7 +312,7 @@ body.view-design .res { background: #fa0f00; color: #1e1e1e; }
 /* colour-block themes: each section sets its own flat palette */
 .th-navy  { --sb:#1e1e1e; --ink:#f5f5f5; --mute:#b4b4b4; --line:#4a4a4a; --card:#2c2c2c; --acc:#fa0f00; --acc2:#e6e6e6; --onacc:#ffffff; }
 .th-navy2 { --sb:#2c2c2c; --ink:#f5f5f5; --mute:#b4b4b4; --line:#555555; --card:#383838; --acc:#fa0f00; --acc2:#e6e6e6; --onacc:#ffffff; }
-.th-cream { --sb:#f5f5f5; --ink:#1e1e1e; --mute:#505050; --line:#d4d4d4; --card:#e9e9e9; --acc:#d31510; --acc2:#2c2c2c; --onacc:#f5f5f5; }
+.th-cream { --sb:#f5f5f5; --ink:#1e1e1e; --mute:#505050; --line:#a9a9a9; --card:#e9e9e9; --acc:#d31510; --acc2:#2c2c2c; --onacc:#f5f5f5; }
 .th-teal  { --sb:#2c2c2c; --ink:#f5f5f5; --mute:#cfcfcf; --line:#555555; --card:#383838; --acc:#fa0f00; --acc2:#f5f5f5; --onacc:#ffffff; }
 .th-saffron { --sb:#fa0f00; --ink:#1e1e1e; --mute:#ffd9d6; --line:#c80d00; --card:#ff5a4d; --acc:#1e1e1e; --acc2:#1e1e1e; --onacc:#fa0f00; }
 .gd-hero, .gd-sec { background: var(--sb); color: var(--ink); box-shadow: 0 0 0 100vmax var(--sb); clip-path: inset(0 -100vmax); }
@@ -582,7 +582,7 @@ body.view-design .gd-tool .mini { border-radius:16px; }
 @keyframes ndFloat { 50% { transform:translateY(-6px); } }
 .cube-row { display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:28px; align-items:center; }
 .cube-scene { perspective:800px; height:200px; display:grid; place-items:center; }
-.cube { width:130px; height:130px; position:relative; transform-style:preserve-3d; animation:cubeSpin 16s linear infinite; }
+.cube { --h:65px; width:calc(var(--h)*2); height:calc(var(--h)*2); position:relative; transform-style:preserve-3d; animation:cubeSpin 16s linear infinite; }
 .cube .f { position:absolute; inset:0; display:grid; place-items:center; font:600 15px -apple-system,'Inter',sans-serif; color:#fff; border:1px solid rgba(255,255,255,.35); background:rgba(41,151,255,.16); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
 .cube .f:nth-child(n) { margin:0; }
 @keyframes cubeSpin { from { transform:rotateX(-22deg) rotateY(0); } to { transform:rotateX(-22deg) rotateY(360deg); } }
@@ -596,7 +596,7 @@ body.view-design .gd-tool .mini { border-radius:16px; }
 .sheet { position:absolute; left:50%; top:50%; width:46%; aspect-ratio:1; margin:-23% 0 0 -23%; border-radius:16px; border:1px solid rgba(255,255,255,.35); animation:explode 7s ease-in-out infinite; display:grid; place-items:center; }
 .s1 { background:#555; } .s2 { background:#fa0f00; } .s3 { background:rgba(245,245,245,.92); } .s4 { background:rgba(255,255,255,.14); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
 .sh-c { width:46%; aspect-ratio:1; border-radius:50%; background:#fff; } .sh-t { width:50%; height:12%; border-radius:6px; background:#fa0f00; box-shadow:0 22px 0 #1e1e1e, 0 44px 0 #1e1e1e; } .sh-r { width:56%; aspect-ratio:1; border:2px solid #fff; border-radius:12px; }
-@keyframes explode { 0%,100% { transform:translateZ(calc(var(--i)*6px)); } 45%,60% { transform:translateZ(calc(var(--i)*46px)); } }
+@keyframes explode { 0%,100% { transform:translateZ(calc(var(--i)*6px)); } 45%,60% { transform:translateZ(calc(var(--i)*30px)); } }
 .vec { width:100%; height:auto; display:block; }
 .vf { fill:rgba(255,255,255,.06); stroke:rgba(255,255,255,.22); }
 .vp { fill:none; stroke:#fa0f00; stroke-width:4; stroke-linecap:round; stroke-dasharray:700; animation:vdraw 7s ease-in-out infinite; }
@@ -618,6 +618,69 @@ body.view-design .gd-tool .mini { border-radius:16px; }
 @keyframes porb { 50% { transform:translateY(-16px); } }
 @media (max-width:760px) { .st-grid { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion:reduce) { .cube,.sheet,.p-cube,.p-ring,.p-orb,.vp,.vk circle,.arch .nd,.arch .flow { animation:none; } .vp { stroke-dasharray:none; } }
+
+/* ===== clear borders and contained content ===== */
+.term,.facts,.kv,#projects .row,.rprev,.contact-list,.btn,.hlinks a,.tags li,.mini,.menu-btn,.dlinks a,.stats,.drawer,.dclose,.arch {
+  border: 1.5px solid rgba(255,255,255,.4) !important;
+}
+.facts div, .kv > div, .contact-list .item, .stats li + li, .row, .facts div:nth-child(odd) { border-color: rgba(255,255,255,.28) !important; }
+body.view-design .gd-tool, body.view-design .sys-col, body.view-design .gd-card, body.view-design .gd-fest, body.view-design .gd-tag, body.view-design .gd-gallery figure, body.view-design .ps-win, body.view-design .vf {
+  border: 1.5px solid color-mix(in srgb, var(--ink) 45%, transparent) !important;
+}
+body.view-design .th-cream .gd-tool, body.view-design .th-cream .sys-col, body.view-design .th-cream .gd-card { border: 1.5px solid rgba(30,30,30,.4) !important; background: rgba(255,255,255,.7); }
+body.view-design .gd-fest { border-color: var(--acc) !important; border-width: 2px !important; }
+.vf { stroke: rgba(255,255,255,.5); stroke-width: 1.5; }
+.sheet { border-width: 1.5px; border-color: rgba(255,255,255,.6); }
+.term,.facts,.kv,.row,.rinfo,.contact-list,.item,.layer,.gd-tool,.sys-col,.gd-card,.gd-fest,.cube-list,.i3 p,.i3 h3 { min-width:0; overflow-wrap:anywhere; word-break:normal; }
+.term,.facts,.kv,.contact-list,.gd-tool,.gd-card,.gd-fest,.arch { overflow:hidden; }
+.tags li { max-width:100%; overflow-wrap:anywhere; line-height:1.4; padding:4px 11px; }
+.tag { max-width:150px; }
+.gd-tool, .gd-card, .gd-fest, .sys-col { padding-left:clamp(16px,2.4vw,24px); padding-right:clamp(16px,2.4vw,24px); }
+@media (max-width:560px) { .cube { --h:46px; } .cube-scene { height:150px; } .arch .nt { font-size:24px; } .arch .ns { font-size:16px; } .arch { padding:10px 4px 4px; } .tbody { padding:16px 14px; } }
+
+.xl-scene { overflow:hidden; border-radius:20px; border:1.5px solid rgba(255,255,255,.35); }
+.xl { transform:rotateX(58deg) rotateZ(-38deg) scale(.82); }
+@media (max-width:760px) { .xl-scene { height:300px; } .xl { transform:rotateX(58deg) rotateZ(-38deg) scale(.62); } }
+.prim { overflow:hidden; }
+
+.xl { transform:rotateX(58deg) rotateZ(-38deg) translateY(14%) scale(.72); }
+@media (max-width:760px) { .xl { transform:rotateX(58deg) rotateZ(-38deg) translateY(14%) scale(.58); } }
+.prim { overflow:visible; padding:40px 0 30px; }
+
+/* ===== simple buttons, clean 3D ===== */
+.btn, .gd-cta, .gd-ghost, .hlinks a, .mini, .menu-btn, .dclose, .dlinks a, .nav button, .dnav button, .pj, .contact-list .go {
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease !important;
+  transform: none !important; animation: none !important;
+}
+.btn:hover, .btn.primary:hover, .gd-cta:hover, .gd-ghost:hover, .hlinks a:hover, .hlinks a.res:hover, .mini:hover, .gd-btn:hover { transform: none !important; box-shadow: none !important; }
+.btn:hover, .hlinks a:hover, .mini:hover, .dlinks a:hover { background: rgba(255,255,255,.14) !important; color: #fff; border-color: rgba(255,255,255,.7) !important; }
+.btn.primary:hover, .hlinks a.res:hover { background: color-mix(in srgb, var(--accent) 80%, #000) !important; color:#fff; }
+.gd-cta:hover { background: color-mix(in srgb, var(--acc) 80%, #000); color: var(--onacc); }
+.gd-ghost:hover { background: rgba(255,255,255,.12); color: var(--ink); border-color: var(--ink); }
+body.view-design .th-cream .gd-ghost:hover { background: rgba(0,0,0,.06); }
+.caret { animation: none; opacity: 1; }
+/* 3D: solid faces, no blur inside 3D (blur causes flicker/blotches) */
+.cube { animation-duration: 20s; }
+.cube .f { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(20,60,110,.82); border: 1.5px solid rgba(255,255,255,.6); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sheet { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; backface-visibility: hidden; }
+.s1 { background:#5a5a5a; } .s2 { background:#fa0f00; } .s3 { background:#f2f2f2; } .s4 { background:rgba(255,255,255,.28); }
+.sh-t { box-shadow: 0 22px 0 #1e1e1e, 0 44px 0 #1e1e1e; }
+.p-cube i { background: rgba(200,12,0,.9); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.p-cube { animation-duration: 18s; } .p-ring { animation-duration: 16s; }
+.i3-box > b { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.i3-box { animation: i3Sway 9s ease-in-out var(--dl) infinite; }
+.i3-box > b.front { transform: translateZ(14px); } 
+.i3-wrap, .i3-box, .xl, .cube, .p-cube, .p-ring { will-change: transform; }
+
+/* background 3D visibility */
+@media (max-width:1600px) { .tag em { display:none; } .tag { max-width:170px; } }
+.stats li, .stats li + li { padding: 14px 14px !important; }
+.stats li:nth-child(3) { padding-left: 14px !important; }
+.tag { background: rgba(0,0,0,.62); padding: 4px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.18); }
+@media (max-width:1180px) {
+  .col { background: rgba(0,0,0,.34) !important; -webkit-backdrop-filter: blur(2px) !important; backdrop-filter: blur(2px) !important; border-color: rgba(255,255,255,.22) !important; }
+  #scene { opacity: .95; }
+}
 </style>
 </head>
 <body>
@@ -743,10 +806,10 @@ body.view-design .gd-tool .mini { border-radius:16px; }
       <h2>From the screen to the database, end to end.</h2>
       <p>Every project I build follows the same path: a React interface, an API in Java or Python, a relational database, and a cloud deployment. The diagram below shows that path, and the cube is the toolset I use at each stop.</p>
       <div class="arch" role="img" aria-label="Diagram: client, API, data and cloud layers connected by request flow">
-        <svg viewBox="0 0 660 230" aria-hidden="true"><path id="fl0" d="M142,96 L198,96" class="flow"/><circle r="4" class="pk"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite"><mpath href="#fl0"/></animateMotion></circle><path id="fl1" d="M302,96 L358,96" class="flow"/><circle r="4" class="pk"><animateMotion dur="2.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#fl1"/></animateMotion></circle><path id="fl2" d="M462,96 L518,96" class="flow"/><circle r="4" class="pk"><animateMotion dur="2.4s" begin="1.0s" repeatCount="indefinite"><mpath href="#fl2"/></animateMotion></circle><g class="nd"><polygon points="90,70 142,96 90,122 38,96" fill="#2997ff" fill-opacity=".95" stroke="#fff" stroke-opacity=".35"/><polygon points="38,96 90,122 90,146 38,120" fill="#2997ff" fill-opacity=".55"/><polygon points="142,96 90,122 90,146 142,120" fill="#2997ff" fill-opacity=".35"/><text x="90" y="178" text-anchor="middle" class="nt">Client</text><text x="90" y="196" text-anchor="middle" class="ns">React · HTML · CSS</text></g><g class="nd"><polygon points="250,70 302,96 250,122 198,96" fill="#64d2ff" fill-opacity=".95" stroke="#fff" stroke-opacity=".35"/><polygon points="198,96 250,122 250,146 198,120" fill="#64d2ff" fill-opacity=".55"/><polygon points="302,96 250,122 250,146 302,120" fill="#64d2ff" fill-opacity=".35"/><text x="250" y="178" text-anchor="middle" class="nt">API</text><text x="250" y="196" text-anchor="middle" class="ns">Spring Boot · Django</text></g><g class="nd"><polygon points="410,70 462,96 410,122 358,96" fill="#bf5af2" fill-opacity=".95" stroke="#fff" stroke-opacity=".35"/><polygon points="358,96 410,122 410,146 358,120" fill="#bf5af2" fill-opacity=".55"/><polygon points="462,96 410,122 410,146 462,120" fill="#bf5af2" fill-opacity=".35"/><text x="410" y="178" text-anchor="middle" class="nt">Data</text><text x="410" y="196" text-anchor="middle" class="ns">MySQL · PostgreSQL</text></g><g class="nd"><polygon points="570,70 622,96 570,122 518,96" fill="#8e8e93" fill-opacity=".95" stroke="#fff" stroke-opacity=".35"/><polygon points="518,96 570,122 570,146 518,120" fill="#8e8e93" fill-opacity=".55"/><polygon points="622,96 570,122 570,146 622,120" fill="#8e8e93" fill-opacity=".35"/><text x="570" y="178" text-anchor="middle" class="nt">Cloud</text><text x="570" y="196" text-anchor="middle" class="ns">AWS · Docker</text></g></svg>
+        <svg viewBox="0 0 660 230" aria-hidden="true"><path id="fl0" d="M142,96 L198,96" class="flow"/><circle r="4" class="pk"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite"><mpath href="#fl0"/></animateMotion></circle><path id="fl1" d="M302,96 L358,96" class="flow"/><circle r="4" class="pk"><animateMotion dur="2.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#fl1"/></animateMotion></circle><path id="fl2" d="M462,96 L518,96" class="flow"/><circle r="4" class="pk"><animateMotion dur="2.4s" begin="1.0s" repeatCount="indefinite"><mpath href="#fl2"/></animateMotion></circle><g class="nd"><polygon points="90,70 142,96 90,122 38,96" fill="#2997ff" fill-opacity=".95" stroke="#fff" stroke-opacity=".35"/><polygon points="38,96 90,122 90,146 38,120" fill="#2997ff" fill-opacity=".55"/><polygon points="142,96 90,122 90,146 142,120" fill="#2997ff" fill-opacity=".35"/><text x="90" y="178" text-anchor="middle" class="nt">Client</text><text x="90" y="196" text-anchor="middle" class="ns">React · CSS</text></g><g class="nd"><polygon points="250,70 302,96 250,122 198,96" fill="#64d2ff" fill-opacity=".95" stroke="#fff" stroke-opacity=".35"/><polygon points="198,96 250,122 250,146 198,120" fill="#64d2ff" fill-opacity=".55"/><polygon points="302,96 250,122 250,146 302,120" fill="#64d2ff" fill-opacity=".35"/><text x="250" y="178" text-anchor="middle" class="nt">API</text><text x="250" y="196" text-anchor="middle" class="ns">Java · Python</text></g><g class="nd"><polygon points="410,70 462,96 410,122 358,96" fill="#bf5af2" fill-opacity=".95" stroke="#fff" stroke-opacity=".35"/><polygon points="358,96 410,122 410,146 358,120" fill="#bf5af2" fill-opacity=".55"/><polygon points="462,96 410,122 410,146 462,120" fill="#bf5af2" fill-opacity=".35"/><text x="410" y="178" text-anchor="middle" class="nt">Data</text><text x="410" y="196" text-anchor="middle" class="ns">MySQL · Postgres</text></g><g class="nd"><polygon points="570,70 622,96 570,122 518,96" fill="#8e8e93" fill-opacity=".95" stroke="#fff" stroke-opacity=".35"/><polygon points="518,96 570,122 570,146 518,120" fill="#8e8e93" fill-opacity=".55"/><polygon points="622,96 570,122 570,146 622,120" fill="#8e8e93" fill-opacity=".35"/><text x="570" y="178" text-anchor="middle" class="nt">Cloud</text><text x="570" y="196" text-anchor="middle" class="ns">AWS · Docker</text></g></svg>
       </div>
       <div class="cube-row">
-        <div class="cube-scene" aria-hidden="true"><div class="cube"><div class="f" style="transform:translateZ(80px)">React</div><div class="f" style="transform:rotateY(90deg) translateZ(80px)">Java</div><div class="f" style="transform:rotateY(180deg) translateZ(80px)">Python</div><div class="f" style="transform:rotateY(-90deg) translateZ(80px)">MySQL</div><div class="f" style="transform:rotateX(90deg) translateZ(80px)">AWS</div><div class="f" style="transform:rotateX(-90deg) translateZ(80px)">Git</div></div></div>
+        <div class="cube-scene" aria-hidden="true"><div class="cube"><div class="f" style="transform:translateZ(var(--h))">React</div><div class="f" style="transform:rotateY(90deg) translateZ(var(--h))">Java</div><div class="f" style="transform:rotateY(180deg) translateZ(var(--h))">Python</div><div class="f" style="transform:rotateY(-90deg) translateZ(var(--h))">MySQL</div><div class="f" style="transform:rotateX(90deg) translateZ(var(--h))">AWS</div><div class="f" style="transform:rotateX(-90deg) translateZ(var(--h))">Git</div></div></div>
         <ul class="cube-list"><li><strong>Interface</strong> React.js, JavaScript, HTML5, CSS3</li><li><strong>Services</strong> Java, Spring Boot, Python, Django</li><li><strong>Data</strong> MySQL, PostgreSQL</li><li><strong>Delivery</strong> AWS, Git and GitHub</li></ul>
       </div>
     </div>
@@ -1308,8 +1371,8 @@ body.view-design .gd-tool .mini { border-radius:16px; }
       { name: 'Front-End', sub: 'JavaScript · React.js · HTML5 · CSS3', c: [41, 151, 255], kind: 'ui' }
     ];
     var corners = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
-    var sTarget = [0.85, 1.0, 1.15, 1.3, 2.0, 1.25, 1.0, 0.85];
-    var rTarget = [-0.6, -0.35, -0.1, 0.2, 0.55, 0.15, -0.25, -0.6];
+    var sTarget = [0.85, 1.0, 1.1, 1.15, 1.3, 2.0, 1.25, 1.0, 0.85];
+    var rTarget = [-0.6, -0.35, -0.2, -0.1, 0.2, 0.55, 0.15, -0.25, -0.6];
     var W = 1, H = 1, DPR = 1, wide = true, u = 70, cx = 0, cy = 0;
     var spacing = 0.85, rot = rTarget[0], tilt = 0.5, mx = 0, my = 0, tmx = 0, tmy = 0, t = 0, dirty = true, last = 0, frameN = 0;
     var cosY = 1, sinY = 0, cosX = 1, sinX = 0;
@@ -1433,10 +1496,13 @@ body.view-design .gd-tool .mini { border-radius:16px; }
 
       var probe = window.scrollY + H * 0.4, si = 0;
       for (k = 0; k < tops.length; k++) if (probe >= tops[k]) si = k;
+      si = Math.min(si, sTarget.length - 1);
       var f = clamp((probe - tops[si]) / (hs[si] || 1), 0, 1), nx = Math.min(si + 1, sTarget.length - 1), tt = 0;
       if (si < sTarget.length - 1 && f > 0.6) tt = ease((f - 0.6) / 0.4);
       var sT = lerp(sTarget[si], sTarget[nx], tt) * (wide ? 1 : 0.8), rT = lerp(rTarget[si], rTarget[nx], tt);
       var kk = 1 - Math.exp(-(dt || 1) * 3);
+      if (!isFinite(sT)) sT = 1.0; if (!isFinite(rT)) rT = 0;
+      if (!isFinite(spacing)) spacing = sT; if (!isFinite(rot)) rot = rT;
       spacing = lerp(spacing, sT, dt ? kk : 1); rot = lerp(rot, rT, dt ? kk : 1);
 
       var ry = rot + mx * 0.1 + Math.sin(t * 0.3) * 0.06, ax = 0.5 + my * 0.05 + Math.sin(t * 0.4) * 0.02;
@@ -1485,7 +1551,7 @@ body.view-design .gd-tool .mini { border-radius:16px; }
         /* label next to the plate */
         var maxX = Math.max(q[0].x, q[1].x, q[2].x, q[3].x), mid = pj(0, y0, 0);
         var fade = wide ? 1 : clamp(1 - window.scrollY / (0.5 * H), 0, 1);
-        tags[i].style.left = (wide ? maxX + 14 : Math.min(maxX + 8, W - 100)) + 'px';
+        tags[i].style.left = Math.max(8, Math.min(wide ? maxX + 14 : maxX + 8, W - (tags[i].offsetWidth || 150) - 14)) + 'px';
         tags[i].style.top = mid.y + 'px'; tags[i].style.opacity = fade;
       }
 
@@ -1584,7 +1650,7 @@ body.view-design .gd-tool .mini { border-radius:16px; }
       c.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = 'rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg) translateY(-4px)'; });
       c.addEventListener('pointerleave', function(){ c.style.transform = ''; });
     });
-    document.querySelectorAll('#designMain .mag').forEach(function(b){
+    [].forEach.call([], function(b){
       b.addEventListener('pointermove', function(e){ var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18) + 'px,' + ((e.clientY - r.top - r.height / 2) * .28) + 'px)'; });
       b.addEventListener('pointerleave', function(){ b.style.transform = ''; });
     });
