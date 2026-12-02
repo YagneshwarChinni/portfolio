@@ -2009,12 +2009,11 @@ img,svg,canvas,video{max-width:100%}
       var d = b.getAttribute('data-view') === 'design';
       show(d);
       /* keep the address bar in sync where allowed; sandboxed previews (srcdoc iframes) may refuse, so never let this break the view switch */
-      try { if (d) { location.hash = 'graphic-design'; } else if (location.hash) { location.hash = 'top'; } } catch (e) {}
+      
       var dr = document.getElementById('drawer'); if (dr && dr.classList.contains('open')) document.getElementById('menuClose').click();
     });
   });
-  window.addEventListener('hashchange', function () { show(!!dIds[location.hash.slice(1)]); });
-  if (dIds[location.hash.slice(1)]) show(true, true);
+  
 
   // footer "Back to top" in design view
   window.addEventListener('click', function (e) {
@@ -2183,6 +2182,34 @@ img,svg,canvas,video{max-width:100%}
     try{var u=URL.createObjectURL(blobFrom(h)),l=document.createElement('a');l.href=u;l.download='Yagneshwar_Chinni_Resume.pdf';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}
     catch(err){window.open(h,'_blank');}
   });
+})();</script>
+<script>(function(){
+  var D='/graphic-design',
+  map={top:'/',about:'/about',work:'/experience',projects:'/projects',skills:'/skills',education:'/education',contact:'/contact',
+       'gd-top':D,'gd-3d':D+'/software','gd-lab':D+'/poster-lab','gd-work':D+'/work','gd-role':D+'/experience','gd-contact':D+'/contact'};
+  var rev={};Object.keys(map).forEach(function(k){rev[map[k]]=k;});
+  function setUrl(p){try{if(location.pathname!==p)history.replaceState(null,'',p);}catch(e){}}
+  function isDesign(){return document.body.classList.contains('view-design');}
+  document.addEventListener('click',function(e){
+    var v=e.target.closest&&e.target.closest('[data-view]');
+    if(v){setTimeout(function(){setUrl(isDesign()?D:'/');},0);return;}
+    var g=e.target.closest&&e.target.closest('[data-go]');
+    if(!g)return;var id=g.getAttribute('data-go');
+    setTimeout(function(){
+      if(id==='top'){setUrl(isDesign()?D:'/');return;}
+      if(map[id])setUrl(map[id]);
+    },0);
+  });
+  /* open a clean URL directly */
+  var p=location.pathname.replace(/\/index\.html$/,'').replace(/(.)\/$/,'$1');
+  var id=rev[p];
+  if(id&&p!=='/'){
+    window.addEventListener('load',function(){
+      if(p.indexOf(D)===0&&!isDesign()){var b=document.querySelector('[data-view="design"]');if(b)b.click();}
+      setTimeout(function(){var t=document.querySelector('[data-go="'+id+'"]');if(t&&id!=='gd-top')t.click();},500);
+    });
+  }
+  if(location.hash){try{history.replaceState(null,'',location.pathname);}catch(e){}}
 })();</script>
 </body>
 </html>
